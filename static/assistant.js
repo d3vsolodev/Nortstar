@@ -42,16 +42,17 @@
     event.preventDefault();
     const question = input.value.trim();
     if (!question) return;
+    const data = new URLSearchParams(new FormData(form));
+    data.set("message", question);
+    history.push({ role: "user", content: question });
+    data.set("history", JSON.stringify(history.slice(0, -1).slice(-8)));
     const submit = form.querySelector("button[type=submit]");
     message(question, "user");
-    history.push({ role: "user", content: question });
     input.value = "";
     input.disabled = true;
     submit.disabled = true;
     submit.textContent = "Thinking...";
     try {
-      const data = new URLSearchParams(new FormData(form));
-      data.set("history", JSON.stringify(history.slice(0, -1).slice(-8)));
       const response = await fetch(form.action, {
         method: "POST",
         headers: {
