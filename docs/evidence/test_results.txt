@@ -1,0 +1,51 @@
+Found 37 test(s).
+System check identified no issues (0 silenced).
+test_export_keeps_formula_like_text_as_text (inventory.tests.test_app.ExcelTests.test_export_keeps_formula_like_text_as_text) ... ok
+test_one_bad_row_rejects_the_whole_file (inventory.tests.test_app.ExcelTests.test_one_bad_row_rejects_the_whole_file) ... ok
+test_sample_imports_and_reimport_does_not_double_stock (inventory.tests.test_app.ExcelTests.test_sample_imports_and_reimport_does_not_double_stock) ... ok
+test_unreadable_file_is_rejected (inventory.tests.test_app.ExcelTests.test_unreadable_file_is_rejected) ... ok
+test_anonymous_user_is_sent_to_login (inventory.tests.test_app.PageTests.test_anonymous_user_is_sent_to_login) ... ok
+test_every_page_renders (inventory.tests.test_app.PageTests.test_every_page_renders) ... ok
+test_posting_a_movement_from_the_form (inventory.tests.test_app.PageTests.test_posting_a_movement_from_the_form) ... ok
+test_protected_record_cannot_be_deleted (inventory.tests.test_app.PageTests.test_protected_record_cannot_be_deleted) ... ok
+test_viewer_can_read_but_not_write (inventory.tests.test_app.PageTests.test_viewer_can_read_but_not_write) ... ok
+test_demo_data_loads (inventory.tests.test_app.SeedTests.test_demo_data_loads) ... ok
+test_gives_up_after_max_attempts (inventory.tests.test_app.TaskTests.test_gives_up_after_max_attempts) ... ok
+test_retries_then_succeeds (inventory.tests.test_app.TaskTests.test_retries_then_succeeds) ... ok
+test_task_abandoned_by_a_dead_worker_is_picked_up (inventory.tests.test_app.TaskTests.test_task_abandoned_by_a_dead_worker_is_picked_up) ... ok
+test_access_list (inventory.tests.test_auth.FirebaseLoginTests.test_access_list) ... ok
+test_disabled_account_cannot_sign_in (inventory.tests.test_auth.FirebaseLoginTests.test_disabled_account_cannot_sign_in) ... ok
+test_forged_or_wrong_tokens_are_rejected (inventory.tests.test_auth.FirebaseLoginTests.test_forged_or_wrong_tokens_are_rejected) ... Rejected Firebase token: Wrong number of segments in token: b''
+Rejected Firebase token: Wrong number of segments in token: b'not-a-token'
+Rejected Firebase token: Could not verify token signature.
+Rejected Firebase token: Token has wrong audience other, expected one of ['demo']
+Rejected Firebase token: Wrong issuer. 'iss' should be 'https://securetoken.google.com/demo'.
+Rejected Firebase token: Token expired, 1797480222 < 1797480322
+ok
+test_non_gmail_is_rejected (inventory.tests.test_auth.FirebaseLoginTests.test_non_gmail_is_rejected) ... ok
+test_other_providers_are_rejected (inventory.tests.test_auth.FirebaseLoginTests.test_other_providers_are_rejected) ... ok
+test_password_logins_are_gone (inventory.tests.test_auth.FirebaseLoginTests.test_password_logins_are_gone) ... ok
+test_staff_email_gets_full_access (inventory.tests.test_auth.FirebaseLoginTests.test_staff_email_gets_full_access) ... ok
+test_unverified_email_is_rejected (inventory.tests.test_auth.FirebaseLoginTests.test_unverified_email_is_rejected) ... ok
+test_verified_gmail_signs_in_read_only (inventory.tests.test_auth.FirebaseLoginTests.test_verified_gmail_signs_in_read_only) ... ok
+test_over_receipt_and_draft_receipt_are_blocked (inventory.tests.test_stock.PurchaseOrderTests.test_over_receipt_and_draft_receipt_are_blocked) ... ok
+test_partial_then_full_receipt (inventory.tests.test_stock.PurchaseOrderTests.test_partial_then_full_receipt) ... ok
+test_adjustment_up_and_down_needs_a_note (inventory.tests.test_stock.StockRuleTests.test_adjustment_up_and_down_needs_a_note) ... ok
+test_database_constraint_rejects_malformed_movement (inventory.tests.test_stock.StockRuleTests.test_database_constraint_rejects_malformed_movement) ... ok
+test_invalid_quantities_and_locations_are_rejected (inventory.tests.test_stock.StockRuleTests.test_invalid_quantities_and_locations_are_rejected) ... ok
+test_issuing_goods_decreases_stock (inventory.tests.test_stock.StockRuleTests.test_issuing_goods_decreases_stock) ... ok
+test_low_stock_overall_and_per_warehouse (inventory.tests.test_stock.StockRuleTests.test_low_stock_overall_and_per_warehouse) ... ok
+test_movements_are_immutable (inventory.tests.test_stock.StockRuleTests.test_movements_are_immutable) ... ok
+test_negative_stock_allowed_only_when_flagged (inventory.tests.test_stock.StockRuleTests.test_negative_stock_allowed_only_when_flagged) ... ok
+test_negative_stock_is_blocked (inventory.tests.test_stock.StockRuleTests.test_negative_stock_is_blocked) ... ok
+test_receiving_goods_increases_stock (inventory.tests.test_stock.StockRuleTests.test_receiving_goods_increases_stock) ... ok
+test_stock_elsewhere_does_not_cover_a_shortage (inventory.tests.test_stock.StockRuleTests.test_stock_elsewhere_does_not_cover_a_shortage) ... ok
+test_transfer_moves_stock_and_keeps_total (inventory.tests.test_stock.StockRuleTests.test_transfer_moves_stock_and_keeps_total) ... ok
+test_weighted_average_valuation (inventory.tests.test_stock.StockRuleTests.test_weighted_average_valuation) ... ok
+test_two_simultaneous_issues_cannot_oversell (inventory.tests.test_stock.ConcurrencyTests.test_two_simultaneous_issues_cannot_oversell) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 3.482s
+
+OK
+Destroying test database for alias 'default' ('test_inventory')...

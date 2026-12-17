@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block section %}Reports{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">REPORTS</div><h1>Reports</h1><p>Export a clear snapshot of inventory and activity.</p></div></div>
+{% if can_manage_inventory %}<form method="post" action="{% url 'create_reorder_drafts' %}" class="mb-4">{% csrf_token %}<button class="btn btn-primary" type="submit">Create draft reorder orders</button><span class="form-text ms-2">Creates supplier drafts for products below their overall reorder level.</span></form>{% endif %}
+<section class="report-grid"><a class="report-card" href="{% url 'export' 'valuation' %}"><span class="kpi-icon"><svg class="icon"><use href="#i-chart"/></svg></span><strong>Inventory valuation</strong><span>Excel workbook: current on-hand value</span><b>Export report</b></a>
+<a class="report-card" href="{% url 'export' 'movements' %}"><span class="kpi-icon"><svg class="icon"><use href="#i-arrows"/></svg></span><strong>Movement history</strong><span>Excel workbook: filtered activity</span><b>Export report</b></a>
+<a class="report-card" href="{% url 'export' 'low-stock' %}"><span class="kpi-icon icon-warning"><svg class="icon"><use href="#i-box"/></svg></span><strong>Low-stock report</strong><span>Excel workbook: reorder attention</span><b>Export report</b></a></section>
+<div class="table-section-heading"><div><h2>Low-stock alerts</h2><p>Items that need a replenishment review.</p></div></div>
+<details class="column-controls mb-2" data-column-controls data-column-target="#low-stock-table"><summary>Columns</summary><div data-column-menu></div></details>
+<div class="table-wrap"><div class="table-responsive"><table id="low-stock-table" class="table table-striped"><thead><tr><th>SKU</th><th>Product</th><th>Scope</th><th class="text-end">On hand</th><th class="text-end">Reorder level</th><th>Supplier</th></tr></thead><tbody>
+{% for a in alerts %}<tr><td>{{ a.product.sku }}</td><td>{{ a.product.name }}</td><td>{{ a.scope }}</td><td class="text-end text-danger">{{ a.quantity|floatformat:2 }}</td><td class="text-end">{{ a.level|floatformat:2 }}</td><td>{{ a.product.supplier|default_if_none:"-" }}</td></tr>
+{% empty %}<tr><td colspan="6">Nothing is low.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% include "inventory/_pager.html" %}
+{% endblock %}

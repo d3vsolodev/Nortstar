@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block section %}System{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">SYSTEM</div><h1>Background tasks</h1><p>Track queued exports and workspace maintenance tasks.</p></div></div>
+{% if can_manage_inventory %}<section class="panel task-actions"><div class="panel-heading"><div><h2>Run a task</h2><p>Tasks execute while the worker is running: <code>python manage.py runworker</code></p></div></div><form method="post" action="{% url 'task_start' %}" class="panel-body task-action-list">{% csrf_token %}
+{% for key, label in registry %}<button class="btn btn-outline-secondary" name="name" value="{{ key }}">{{ label }}</button>{% endfor %}</form></section>{% endif %}
+<div id="task-refresh" class="task-refresh" hx-get="{% url 'task_list' %}" hx-trigger="every 2s">{% include "inventory/_task_table.html" %}</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block section %}Operations{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">OPERATIONS</div><h1>Stock on hand</h1><p>Review available quantity and valuation by location.</p></div></div>
+<form class="filter-bar" hx-get="{% url 'stock' %}" hx-target="#stock-table" hx-trigger="input delay:300ms, change" hx-push-url="true">
+  <div class="col-md-5"><label class="visually-hidden" for="stock-search">Search stock</label><input id="stock-search" class="form-control" name="q" value="{{ request.GET.q }}" placeholder="Search SKU, name or category"></div>
+  <div class="col-md-4"><label class="visually-hidden" for="stock-warehouse">Warehouse</label><select id="stock-warehouse" class="form-select" name="warehouse"><option value="">All warehouses</option>
+    {% for w in warehouses %}<option value="{{ w.pk }}" {% if request.GET.warehouse == w.pk|stringformat:'s' %}selected{% endif %}>{{ w }}</option>{% endfor %}</select></div>
+  <details class="column-controls" data-column-controls data-column-target="#stock-table table"><summary>Columns</summary><div data-column-menu></div></details>
+</form>
+<div id="stock-table" class="htmx-skeleton-target">{% include "inventory/_stock_table.html" %}</div>
+{% endblock %}

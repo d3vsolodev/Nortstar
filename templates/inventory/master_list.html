@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block section %}Catalog{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">CATALOG</div><h1 class="text-capitalize">{{ title }}</h1><p>Manage reference data used throughout your inventory.</p></div>
+  {% if can_manage_inventory %}<a class="btn btn-primary" href="{% url 'master_new' slug %}">Add record</a>{% endif %}
+</div>
+<form class="filter-bar" method="get"><label class="visually-hidden" for="catalog-search">Search {{ title }}</label><input id="catalog-search" class="form-control" type="search" name="q" value="{{ request.GET.q }}" placeholder="Search {{ title }}"><button class="btn btn-outline-secondary" type="submit">Search</button><details class="column-controls" data-column-controls data-column-target="#catalog-table"><summary>Columns</summary><div data-column-menu></div></details></form>
+<div class="table-wrap"><div class="table-responsive"><table id="catalog-table" class="table table-striped">
+  <thead><tr>{% for h in headers %}<th class="text-capitalize"><a href="?q={{ request.GET.q|urlencode }}&amp;sort={{ h.next_sort|urlencode }}">{{ h.label }}</a></th>{% endfor %}<th></th></tr></thead>
+  <tbody>
+  {% for obj, values in rows %}
+    <tr>{% for v in values %}<td>{% if slug == 'products' and forloop.first %}<a href="{% url 'product_detail' obj.pk %}">{{ v|default_if_none:"-" }}</a>{% else %}{{ v|default_if_none:"-" }}{% endif %}</td>{% endfor %}
+    <td class="text-end">{% if can_manage_inventory %}<a href="{% url 'master_edit' slug obj.pk %}">Edit</a>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="8"><div class="empty-state"><strong>No matching {{ title }}</strong><p>Try another search, or add a new record.</p></div></td></tr>{% endfor %}
+  </tbody>
+</table></div></div>
+{% include "inventory/_pager.html" %}
+{% endblock %}

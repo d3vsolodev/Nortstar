@@ -1,0 +1,8 @@
+<div class="table-responsive"><table class="table"><thead><tr><th>#</th><th>Task</th><th>Status</th><th>Attempts</th><th>Result and log</th></tr></thead><tbody>
+{% for t in tasks %}<tr data-task-id="{{ t.pk }}" data-task-status="{{ t.status }}"><td>{{ t.pk }}</td><td>{{ t.label }}</td>
+<td><span class="badge {% if t.status == 'succeeded' %}text-bg-success{% elif t.status == 'failed' %}text-bg-danger{% elif t.status == 'retrying' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{{ t.get_status_display }}</span></td>
+<td>{{ t.attempts }} / {{ t.max_attempts }}</td>
+<td>{{ t.result }} {% if t.status == 'succeeded' and t.name != 'retry_demo' %}<a href="{% url 'task_download' t.pk %}">Download</a>{% endif %}
+<pre class="small text-secondary mb-0">{{ t.log }}</pre></td></tr>
+{% empty %}<tr><td colspan="5">No tasks yet.</td></tr>{% endfor %}
+</tbody></table></div>

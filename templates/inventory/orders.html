@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block section %}Operations{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">OPERATIONS</div><h1>Purchase orders</h1><p>Follow supplier orders from placement through receiving.</p></div>{% if can_manage_inventory %}<a class="btn btn-primary" href="{% url 'order_new' %}">New order</a>{% endif %}</div>
+<form class="filter-bar" method="get"><label class="visually-hidden" for="order-search">Search purchase orders</label><input id="order-search" class="form-control" type="search" name="q" value="{{ request.GET.q }}" placeholder="Search order number, supplier or notes"><label class="visually-hidden" for="order-status">Order status</label><select id="order-status" class="form-select" name="status"><option value="">All statuses</option>{% for value,label in statuses %}<option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn btn-outline-secondary" type="submit">Filter</button><details class="column-controls" data-column-controls data-column-target="#order-table"><summary>Columns</summary><div data-column-menu></div></details></form>
+<div class="table-wrap"><div class="table-responsive"><table id="order-table" class="table table-striped"><thead><tr><th>Number</th><th>Supplier</th><th>Status</th><th>Expected</th></tr></thead><tbody>
+{% for o in page_obj %}<tr><td><a href="{% url 'order_detail' o.pk %}">{{ o.number }}</a></td><td>{{ o.supplier }}</td><td><span class="status-badge status-{{ o.status }}">{{ o.get_status_display }}</span></td><td>{{ o.expected_date|default_if_none:"-" }}</td></tr>
+{% empty %}<tr><td colspan="4"><div class="empty-state"><strong>No matching purchase orders</strong><p>Try changing the search or status filter.</p></div></td></tr>{% endfor %}
+</tbody></table></div></div>
+{% include "inventory/_pager.html" %}
+{% endblock %}

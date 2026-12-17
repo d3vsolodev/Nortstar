@@ -1,0 +1,2 @@
+{% if rows %}<ul class="list-group">{% for location, qty in rows %}<li class="list-group-item d-flex justify-content-between">{{ location }}<strong>{{ qty|floatformat:2 }}</strong></li>{% endfor %}</ul>
+{% else %}<p class="text-secondary">{% if chosen %}No stock anywhere.{% else %}Choose a product.{% endif %}</p>{% endif %}

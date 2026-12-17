@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block section %}System{% endblock %}
+{% block title %}Excel import · {{ app_name }}{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow">SYSTEM</div><h1>Excel import</h1><p>Bring your inventory data into the workspace.</p></div>
+</div>
+
+<section class="panel import-panel" aria-labelledby="import-title">
+  <div class="panel-body">
+    <header class="import-header">
+      <div><span class="eyebrow">WORKBOOK IMPORT</span><h2 id="import-title">Upload inventory workbook</h2>
+        <p>Import suppliers, storage locations, products and opening stock in one step.</p></div>
+      <span class="file-limit">.XLSX <span aria-hidden="true">·</span> 5 MB max</span>
+    </header>
+
+    {% if errors %}<div class="alert alert-danger" role="alert"><strong>Nothing was imported.</strong><ul class="mb-0">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if counts %}<div class="alert alert-success" role="status">Import complete.{% for key, value in counts.items %} {{ key }}: {{ value }}.{% endfor %}</div>{% endif %}
+    {% if form.file.errors %}<div class="alert alert-danger" role="alert">{{ form.file.errors|join:" " }}</div>{% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="import-layout">
+      {% csrf_token %}
+      <aside class="import-guide" aria-label="Workbook requirements">
+        <h3>Workbook format</h3>
+        <p>Use these sheet names. Opening stock is recorded as ledger movements.</p>
+        <ul class="sheet-list">
+          <li>Suppliers</li><li>Warehouses</li><li>Locations</li><li>Products</li><li>Opening stock</li>
+        </ul>
+        <p class="import-sample">Sample file<br><code>sample_data/sample_inventory.xlsx</code></p>
+        <p class="import-note">The workbook is validated first. If a row is invalid, nothing is imported.</p>
+      </aside>
+
+      <div class="import-upload-column">
+        <label class="drop-zone" for="{{ form.file.id_for_label }}" id="import-drop-zone">
+          <span class="upload-mark"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span>
+          <strong>Drop your workbook here</strong>
+          <span class="upload-browse">or click to browse files</span>
+          <span class="upload-filename" id="upload-filename" aria-live="polite">No file selected</span>
+          <span class="visually-hidden" id="upload-help">Choose an Excel .xlsx workbook no larger than 5 MB.</span>
+          {{ form.file }}
+        </label>
+        <div class="import-actions"><span>Review the selected file before importing.</span><button class="btn btn-primary" type="submit">Import workbook</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

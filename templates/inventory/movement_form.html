@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block section %}Operations{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">OPERATIONS</div><h1>New stock movement</h1><p>Record stock received, issued, transferred, or adjusted.</p></div></div>
+<div class="row g-4">
+  <div class="col-lg-7"><section class="panel"><form method="post" class="panel-body">{% csrf_token %}<div class="mb-3 scan-field"><label class="form-label" for="scan-sku">Scan product barcode or SKU</label><input class="form-control" id="scan-sku" type="text" autocomplete="off" placeholder="Scan or type a SKU"><div class="form-text">A matching product is selected and quantity receives focus.</div></div>{% include "inventory/_fields.html" %}<button class="btn btn-primary">Post movement</button></form></section></div>
+  <div class="col-lg-5"><section class="panel availability-panel">
+    <div class="panel-heading"><div><h2>Current stock</h2><p>Availability for the selected product.</p></div></div>
+    <div id="availability" class="htmx-skeleton-target" hx-get="{% url 'availability' %}" hx-include="#id_product" hx-trigger="load, change from:#id_product">
+    </div></section>
+  </div>
+</div>
+<script>
+  const type = document.getElementById("id_type");
+  function toggle() {
+    const visibility = [
+      ["row-source", type.value === "in"],
+      ["row-destination", type.value === "out"],
+      ["row-unit_cost", ["out", "transfer"].includes(type.value)],
+    ];
+    visibility.forEach(([id, hidden]) => {
+      const row = document.getElementById(id);
+      if (window.WarehouseMotion) window.WarehouseMotion.toggleField(row, hidden);
+      else row.hidden = hidden;
+    });
+  }
+  type.addEventListener("change", toggle);
+  toggle();
+  const scanner = document.getElementById("scan-sku");
+  scanner.addEventListener("keydown", event => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    const sku = scanner.value.trim().toLowerCase();
+    const product = document.getElementById("id_product");
+    const match = [...product.options].find(option => option.textContent.trim().toLowerCase().startsWith(`${sku} -`));
+    if (!match) { scanner.setCustomValidity("No product matches that SKU."); scanner.reportValidity(); return; }
+    scanner.setCustomValidity(""); product.value = match.value;
+    product.dispatchEvent(new Event("change", {bubbles:true}));
+    document.getElementById("id_quantity").focus();
+  });
+</script>
+{% endblock %}

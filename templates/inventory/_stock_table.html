@@ -1,0 +1,12 @@
+<div class="table-wrap"><div class="table-responsive"><table id="stock-data" class="table table-striped">
+<thead><tr><th>SKU</th><th>Product</th><th>Location</th><th class="text-end">Quantity</th><th class="text-end">Avg cost</th><th class="text-end">Value</th></tr></thead>
+<tbody>
+{% for r in page_obj %}
+<tr><td><a href="{% url 'product_detail' r.product.pk %}">{{ r.product.sku }}</a></td><td><a href="{% url 'product_detail' r.product.pk %}">{{ r.product.name }}</a></td><td>{{ r.location }}</td>
+<td class="text-end {% if r.quantity < 0 %}text-danger{% endif %}">{{ r.quantity|floatformat:2 }} {{ r.product.unit }}</td>
+<td class="text-end">{{ r.cost|floatformat:4 }}</td><td class="text-end">{{ r.value|floatformat:"2g" }}</td></tr>
+{% empty %}<tr><td colspan="6">No stock found.</td></tr>{% endfor %}
+</tbody>
+<tfoot><tr><th colspan="5">Total value (USD)</th><th class="text-end">{{ total|floatformat:"2g" }}</th></tr></tfoot>
+</table></div></div>
+{% include "inventory/_pager.html" %}

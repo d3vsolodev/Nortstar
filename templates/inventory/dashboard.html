@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Inventory Management{% endblock %}
+{% block section %}Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard-heading page-heading"><div><div class="eyebrow">WAREHOUSE OVERVIEW</div><h1>Inventory Management</h1><p>Welcome back, {{ user.first_name|default:user.username }}. Here is your operation at a glance.</p></div><div class="dashboard-date"><span>Today</span><strong>{% now "M j, Y" %}</strong></div></div>
+
+<div class="row g-3 mb-4 dashboard-kpis">
+  <div class="col-6 col-xl-3"><div class="kpi-card"><div class="kpi-top"><span>Total products</span><span class="kpi-icon"><svg class="icon"><use href="#i-box"/></svg></span></div><div class="kpi-value">{{ product_count }}</div><div class="kpi-note">Active in your catalog</div></div></div>
+  <div class="col-6 col-xl-3"><div class="kpi-card"><div class="kpi-top"><span>Inventory value</span><span class="kpi-icon"><svg class="icon"><use href="#i-chart"/></svg></span></div><div class="kpi-value">${{ stock_value|floatformat:"2g" }}</div><div class="kpi-note">Current stock at average cost</div></div></div>
+  <div class="col-6 col-xl-3"><div class="kpi-card"><div class="kpi-top"><span>Low-stock alerts</span><span class="kpi-icon icon-warning"><svg class="icon"><use href="#i-arrows"/></svg></span></div><div class="kpi-value {% if alerts %}text-danger{% endif %}">{{ alerts|length }}</div><div class="kpi-note">Items at reorder level</div></div></div>
+  <div class="col-6 col-xl-3"><div class="kpi-card"><div class="kpi-top"><span>Open purchase orders</span><span class="kpi-icon"><svg class="icon"><use href="#i-cart"/></svg></span></div><div class="kpi-value">{{ open_orders }}</div><div class="kpi-note">Awaiting receipt</div></div></div>
+</div>
+
+<div class="row g-4 dashboard-charts">
+  <div class="col-xl-7"><section class="panel chart-panel"><div class="panel-heading"><div><h2>Movement activity</h2><p>Recorded stock movements over the last six months.</p></div><span class="chart-total">{{ movement_total }} total</span></div>
+    {% if movement_total %}<div class="chart-area"><svg class="line-chart" viewBox="0 0 400 180" role="img" aria-label="Monthly inventory movements"><g class="chart-grid"><path d="M20 25H380M20 65H380M20 105H380M20 145H380"/></g><polyline class="chart-line" points="{{ movement_points }}"/>{% for point in movement_series %}<circle class="chart-point" cx="{{ point.x|add:20 }}" cy="{{ point.y|add:10 }}" r="4"><title>{{ point.label }}: {{ point.count }} movements</title></circle>{% endfor %}</svg><div class="chart-months" aria-hidden="true">{% for point in movement_series %}<span>{{ point.label }}</span>{% endfor %}</div></div>{% else %}<div class="empty-state chart-empty"><strong>No movement history yet</strong><p>Activity will chart here as stock is received or moved.</p></div>{% endif %}
+  </section></div>
+  <div class="col-xl-5"><section class="panel chart-panel"><div class="panel-heading"><div><h2>Inventory value by category</h2><p>On-hand value at current average cost.</p></div></div>
+    {% if category_chart %}<div class="category-chart">{% for item in category_chart %}<div class="category-row"><span class="category-name" title="{{ item.name }}">{{ item.name }}</span><svg viewBox="0 0 250 24" preserveAspectRatio="none" role="img" aria-label="{{ item.name }} value ${{ item.value|floatformat:'2g' }}"><rect class="category-track" x="0" y="5" width="240" height="14" rx="7"/><rect class="category-bar" x="0" y="5" width="{{ item.width }}" height="14" rx="7"/></svg><strong>${{ item.value|floatformat:"2g" }}</strong></div>{% endfor %}</div>{% else %}<div class="empty-state chart-empty"><strong>No stock value to chart</strong><p>Receive inventory to see value by category.</p></div>{% endif %}
+  </section></div>
+</div>
+
+<div class="row g-4 mt-1 dashboard-lower">
+  <div class="col-xl-8"><section class="panel"><div class="panel-heading"><div><h2>Recent movements</h2><p>The latest changes across your stock locations.</p></div><a class="text-link" href="{% url 'movement_list' %}">View history &gt;</a></div><div class="table-responsive">{% include "inventory/_recent_movements.html" with items=recent %}</div></section></div>
+  <div class="col-xl-4"><section class="panel"><div class="panel-heading"><div><h2>Low-stock watch</h2><p>Products that may need replenishing.</p></div><span class="count-pill">{{ alerts|length }}</span></div>{% for a in alerts|slice:":5" %}<div class="alert-row"><div><strong>{{ a.product.name }}</strong><span>{{ a.product.sku }} / {{ a.scope }}</span></div><span class="alert-qty">{{ a.quantity|floatformat:2 }}</span></div>{% empty %}<div class="empty-state compact"><span class="empty-mark">OK</span><strong>Stock levels look good</strong><p>No items need attention right now.</p></div>{% endfor %}{% if alerts %}<a class="panel-link" href="{% url 'reports' %}">View low-stock report &gt;</a>{% endif %}</section></div>
+</div>
+{% endblock %}
